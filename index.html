@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Taruni Shakthi K - Software Development, Data Analytics and Digital Marketing.">
+  <title>Taruni Shakthi K | Personal Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --purple: #7655ed;
+      --blue: #4388f5;
+      --dark: #191735;
+      --text: #57566b;
+      --light: #f8f7ff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      box-shadow: 0 2px 15px #17133b0c;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .hero {
+      min-height: 620px;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      background:
+        radial-gradient(circle at 85% 15%, #c8bcff 0, transparent 30%),
+        linear-gradient(120deg, #f6f2ff, #eaf3ff);
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      background: #fff;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #7655ed, #368ce9);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: var(--text);
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 23px;
+      border-radius: 9px;
+      font-weight: bold;
+      display: inline-block;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+    }
+
+    .btn-outline {
+      border: 1px solid var(--purple);
+      color: var(--purple);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .photo-placeholder {
+      width: 300px;
+      height: 360px;
+      flex-shrink: 0;
+      border-radius: 45% 45% 25px 25px;
+      background: linear-gradient(145deg, #7655ed, #55b0ed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 75px;
+      font-weight: bold;
+      box-shadow: 20px 20px 0 #d8d0ff;
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 45px;
+    }
+
+    .about {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    .skills {
+      background: var(--light);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px #20164d0b;
+      transition: .3s;
+      border: 1px solid #eeeafc;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px #7655ed20;
+    }
+
+    .card .emoji {
+      font-size: 35px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 30px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f0eaff, #eaf4ff);
+      border: 1px solid #e8e2ff;
+    }
+
+    .project-card h3 {
+      font-size: 22px;
+      margin: 15px 0 10px;
+    }
+
+    .project-card p {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .project-label {
+      color: var(--purple);
+      font-weight: bold;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .education {
+      background: var(--light);
+    }
+
+    .education-box {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .education-item {
+      padding: 20px;
+      margin-bottom: 15px;
+      background: white;
+      border-left: 4px solid var(--purple);
+      border-radius: 8px;
+    }
+
+    .education-item p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .contact {
+      text-align: center;
+      background: linear-gradient(120deg, #211b50, #5440a6);
+      color: white;
+    }
+
+    .contact p {
+      color: #e0dcff;
+      margin: 15px 0 25px;
+    }
+
+    .contact .btn {
+      background: white;
+      color: var(--purple);
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      background: #17152f;
+      color: #d7d2ed;
+      font-size: 13px;
+    }
+
+    @media(max-width: 850px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-content {
+        margin: auto;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding: 60px 6%;
+      }
+
+      .photo-placeholder {
+        width: 220px;
+        height: 260px;
+      }
+
+      section {
+        padding: 65px 6%;
+      }
+
+      .grid, .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="#home" class="logo">TARUNI.</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">WELCOME TO MY PORTFOLIO</span>
+
+      <h1>
+        Hello, I'm<br>
+        <span class="gradient-text">Taruni Shakthi K.</span>
+      </h1>
+
+      <h2>Technology. Data. Creativity.</h2>
+
+      <p>
+        A BCA graduate exploring software development,
+        data analytics and digital marketing.
+        I enjoy turning curiosity into code, insights
+        and creative digital experiences.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">Explore My Work</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="photo-placeholder" aria-label="Taruni photo placeholder">
+      TS
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">A Little About Me</h2>
+    <p class="section-subtitle">Curiosity is where every journey begins.</p>
+
+    <div class="about">
+      I'm Taruni Shakthi K, a Bachelor of Computer Applications
+      graduate with an interest in technology, data and creativity.
+
+      <br><br>
+
+      During my software development internship, I worked on
+      a Food Waste Management System using Python and Django.
+      I also explored data analytics through Power BI and
+      developed my understanding of digital marketing through
+      my learning experience with Megaryse.
+
+      <br><br>
+
+      I enjoy learning, experimenting and building practical
+      projects that help me grow as a digital professional.
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2 class="section-title">What I Explore</h2>
+    <p class="section-subtitle">
+      A combination of technology, analytical thinking and creativity.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="emoji">💻</div>
+        <h3>Development</h3>
+        <p>Python, Django, HTML, CSS, Bootstrap and SQL.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📊</div>
+        <h3>Data Analytics</h3>
+        <p>Power BI, Excel, data visualization and basic analysis.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📢</div>
+        <h3>Digital Marketing</h3>
+        <p>Social media, content writing and marketing concepts.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🎨</div>
+        <h3>Creative Design</h3>
+        <p>Canva, CapCut and visual content creation.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">A look at my learning and practical work.</p>
+
+    <div class="projects">
+
+      <div class="project-card">
+        <span class="project-label">Software Development</span>
+        <h3>Food Waste Management System</h3>
+        <p>
+          A web application designed to connect surplus food
+          donors with recipients. Developed using Python,
+          Django, MySQL, HTML, CSS and Bootstrap.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-label">Digital Marketing</span>
+        <h3>Megaryse – Digital Marketing</h3>
+        <p>
+          Digital marketing learning and creative work
+          exploring social media content, promotional
+          creatives and brand communication.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-label">Data Analytics – Planned</span>
+        <h3>Business Analytics Dashboard</h3>
+        <p>
+          An upcoming practical project to explore datasets,
+          create visualizations and communicate business insights
+          using Power BI.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-label">Personal Project</span>
+        <h3>My Personal Portfolio</h3>
+        <p>
+          Building my own responsive personal website
+          using HTML, CSS and JavaScript, with GitHub Pages
+          for free deployment.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="education" id="education">
+    <h2 class="section-title">Education & Certifications</h2>
+    <p class="section-subtitle">My academic foundation and learning journey.</p>
+
+    <div class="education-box">
+
+      <div class="education-item">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>Patel Institution of Science and Management · Graduated 2026</p>
+      </div>
+
+      <div class="education-item">
+        <h3>Pre-University (PCMC)</h3>
+        <p>East Point Pre-University · 2023</p>
+      </div>
+
+      <div class="education-item">
+        <h3>SSLC</h3>
+        <p>Sir Saraswathi Vidya Mandira · 2020</p>
+      </div>
+
+      <div class="education-item">
+        <h3>Certifications</h3>
+        <p>
+          Data Analytics with Power BI – NASSCOM<br>
+          AI Fundamentals – IBM<br>
+          Project Management Fundamentals – IBM<br>
+          Fundamentals of Computer Science<br>
+          Digital Marketing Certification
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Let's Connect!</h2>
+    <p>
+      Interested in opportunities, collaboration or
+      meaningful conversations? I'd love to hear from you.
+    </p>
+
+    <a href="mailto:thanu120805@gmail.com" class="btn">
+      Get In Touch
+    </a>
+  </section>
+
+  <footer>
+    © 2026 Taruni Shakthi K. Built with curiosity and creativity.
+  </footer>
+
+</body>
+</html>
