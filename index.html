@@ -1,9 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script>
+    // Show the cinematic intro once per browser tab session.
+    try {
+      if (!sessionStorage.getItem("taruniIntroPlayedV2")) {
+        document.documentElement.classList.add("play-intro");
+      }
+    } catch (error) {
+      document.documentElement.classList.add("play-intro");
+    }
+  </script>
 
   <title>Taruni Shakthi K | Digital Creative Portfolio</title>
   <meta name="description" content="Explore the portfolio of Taruni Shakthi K, showcasing digital marketing, web development, creative content and data analytics interests.">
@@ -653,6 +663,185 @@
       transform: translateY(0);
     }
 
+    /* Cinematic opening — concept 02: split-name light reveal */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: #05050a;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    html.play-intro .intro-overlay {
+      display: flex;
+    }
+
+    html.play-intro,
+    html.play-intro body {
+      overflow: hidden;
+    }
+
+    .intro-overlay::before,
+    .intro-overlay::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(65vw, 620px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0;
+      animation: intro-orb-in 1.4s ease forwards;
+    }
+
+    .intro-overlay::before {
+      background: rgba(111, 53, 220, .20);
+      top: 8%;
+      left: -24%;
+    }
+
+    .intro-overlay::after {
+      background: rgba(39, 105, 232, .18);
+      right: -25%;
+      bottom: -12%;
+      animation-delay: .35s;
+    }
+
+    .intro-content {
+      width: 100%;
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    .intro-kicker {
+      margin-bottom: 24px;
+      color: #8d91ad;
+      font-size: 9px;
+      letter-spacing: .42em;
+      opacity: 0;
+      animation: intro-kicker-in .7s ease .35s forwards;
+    }
+
+    .intro-name {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .08em .24em;
+      color: #f7f6ff;
+      font-family: var(--font-heading);
+      font-size: clamp(34px, 7.5vw, 82px);
+      font-weight: 600;
+      letter-spacing: .12em;
+      line-height: 1.12;
+      text-shadow: 0 0 38px rgba(166, 107, 255, .16);
+    }
+
+    .intro-name .name-first,
+    .intro-name .name-last {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(12px);
+    }
+
+    .intro-name .name-first {
+      transform: translateX(-55px);
+      animation: intro-first-in 1s cubic-bezier(.2,.75,.2,1) .65s forwards;
+    }
+
+    .intro-name .name-last {
+      color: #c5b4ff;
+      transform: translateX(55px);
+      animation: intro-last-in 1s cubic-bezier(.2,.75,.2,1) .9s forwards;
+    }
+
+    .intro-rule {
+      width: 1px;
+      height: 0;
+      margin: 26px auto 0;
+      background: linear-gradient(to bottom, #a66bff, #5595ff);
+      box-shadow: 0 0 18px rgba(122, 105, 255, .8);
+      animation: intro-rule-in .55s ease 1.75s forwards;
+    }
+
+    .intro-caption {
+      margin-top: 16px;
+      color: #a5a8c1;
+      font-size: 10px;
+      letter-spacing: .32em;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: intro-caption-in .7s ease 1.95s forwards;
+    }
+
+    .intro-overlay.is-leaving {
+      animation: intro-panel-lift 1s cubic-bezier(.76, 0, .24, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes intro-orb-in {
+      to { opacity: 1; }
+    }
+
+    @keyframes intro-kicker-in {
+      to { opacity: 1; }
+    }
+
+    @keyframes intro-first-in {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes intro-last-in {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes intro-rule-in {
+      to { height: 34px; }
+    }
+
+    @keyframes intro-caption-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes intro-panel-lift {
+      to {
+        transform: translateY(-105%);
+        opacity: .96;
+        visibility: hidden;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-overlay::before,
+      .intro-overlay::after,
+      .intro-kicker,
+      .intro-name .name-first,
+      .intro-name .name-last,
+      .intro-rule,
+      .intro-caption,
+      .intro-overlay.is-leaving {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+      }
+    }
+
     /* Responsive design */
 
     @media (max-width: 850px) {
@@ -752,7 +941,20 @@
   </style>
 </head>
 
-<body>
+<body class="intro-active">
+
+  <!-- CINEMATIC INTRO — CONCEPT 02 -->
+  <div class="intro-overlay" id="introOverlay" aria-label="Welcome">
+    <div class="intro-content">
+      <p class="intro-kicker">A PORTFOLIO BY</p>
+      <div class="intro-name" id="introName" aria-label="Taruni Shakthi">
+        <span class="name-first">TARUNI</span>
+        <span class="name-last">SHAKTHI</span>
+      </div>
+      <div class="intro-rule"></div>
+      <p class="intro-caption">WELCOME TO MY CREATIVE SPACE</p>
+    </div>
+  </div>
 
   <div class="ambient"></div>
 
@@ -1137,6 +1339,36 @@
   </footer>
 
   <script>
+    // Cinematic intro controller — concept 02
+    (() => {
+      const intro = document.getElementById("introOverlay");
+      const shouldPlay = document.documentElement.classList.contains("play-intro");
+
+      if (!intro || !shouldPlay) {
+        intro?.remove();
+        document.documentElement.classList.remove("play-intro");
+        return;
+      }
+
+      const finishIntro = () => {
+        try {
+          sessionStorage.setItem("taruniIntroPlayedV2", "true");
+        } catch (error) {
+          // The intro still works when browser storage is unavailable.
+        }
+
+        intro.classList.add("is-leaving");
+        window.setTimeout(() => {
+          intro.remove();
+          document.documentElement.classList.remove("play-intro");
+          document.body.classList.remove("intro-active");
+        }, 1020);
+      };
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(finishIntro, reduceMotion ? 80 : 3900);
+    })();
+
     // Mobile navigation
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
